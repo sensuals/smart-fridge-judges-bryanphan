@@ -16,8 +16,12 @@ ENTRY = (
 
 def main() -> None:
     # Gate: UTF-8 text of 1 to 180 characters, not only white space.
+    # The judge brief also wants exactly one sentence, premise first:
+    # fourth opening and 2 AM both named before the punchline lands.
     assert 1 <= len(ENTRY) <= 180, len(ENTRY)
     assert ENTRY.strip(), "entry must not be only white space"
+    assert ENTRY.count(".") == 1 and ENTRY.endswith("."), ENTRY
+    assert "fourth opening" in ENTRY and "2 AM" in ENTRY, ENTRY
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY + "\n")
